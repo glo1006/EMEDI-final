@@ -1,0 +1,6 @@
+{
+  "name": "Remix: EMEDI - Tarjetón Médico Virtual",
+  "description": "Una plataforma integral para que doctores gestionen historiales clínicos, datos personales y notas de consulta de sus pacientes de forma segura.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

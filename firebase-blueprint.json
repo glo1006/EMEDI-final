@@ -1,0 +1,66 @@
+{
+  "entities": {
+    "Patient": {
+      "title": "Patient",
+      "description": "Represents a patient in the EMEDI system.",
+      "type": "object",
+      "properties": {
+        "firstName": { "type": "string" },
+        "lastName": { "type": "string" },
+        "curp": { "type": "string", "description": "Unique medical identifier" },
+        "dob": { "type": "string", "format": "date" },
+        "gender": { "type": "string", "enum": ["Masculino", "Femenino", "Otro"] },
+        "phoneNumber": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "address": { "type": "string" },
+        "bloodType": { "type": "string" },
+        "allergies": { "type": "array", "items": { "type": "string" } },
+        "history": { "type": "array", "items": { "type": "string" }, "description": "Antecedentes patológicos" },
+        "chronicDiseases": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["firstName", "lastName", "curp"]
+    },
+    "ConsultationNote": {
+      "title": "Consultation Note",
+      "description": "A note added by a doctor during a consultation.",
+      "type": "object",
+      "properties": {
+        "patientId": { "type": "string" },
+        "doctorId": { "type": "string" },
+        "doctorName": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "content": { "type": "string" },
+        "type": { "type": "string", "enum": ["General", "Seguimiento", "Urgencia"] }
+      },
+      "required": ["patientId", "doctorId", "content", "date"]
+    },
+    "MedicalDocument": {
+      "title": "Medical Document",
+      "description": "Metadata for uploaded documents.",
+      "type": "object",
+      "properties": {
+        "patientId": { "type": "string" },
+        "title": { "type": "string" },
+        "type": { "type": "string" },
+        "url": { "type": "string" },
+        "uploadedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["patientId", "title", "url"]
+    }
+  },
+  "firestore": {
+    "/patients/{patientId}": {
+      "schema": "Patient",
+      "description": "Patient profiles."
+    },
+    "/patients/{patientId}/notes/{noteId}": {
+      "schema": "ConsultationNote",
+      "description": "History of consultation notes for a patient."
+    },
+    "/patients/{patientId}/documents/{docId}": {
+      "schema": "MedicalDocument",
+      "description": "Links to physical files or metadata about documents."
+    }
+  }
+}
